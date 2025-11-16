@@ -16,7 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/auth/', include('auth_service.auth_service.urls')),
+    #path('api/market/', include('marketplace_service.marketplace_service.urls')),
+   # path('api/boutique/', include('boutique_service.boutique_service.urls')),
+    #path('api/immo/', include('immobilier_service.immobilier_service.urls')),
+    #path('api/chat/', include('chat_service.chat_service.urls')),
+    #path('api/pay/', include('payment_service.payment_service.urls')),
+    #path('api/migrate/', include('migration_service.urls')),
 ]
