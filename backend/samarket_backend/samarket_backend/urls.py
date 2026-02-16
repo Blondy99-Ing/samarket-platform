@@ -21,6 +21,13 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/', include('auth_service.auth_service.urls')),
+
+
+
+
+    #route pour ma visualisation bd postgre
+    path("explorer/", include("explorer.urls")),
+
     #path('api/market/', include('marketplace_service.marketplace_service.urls')),
    # path('api/boutique/', include('boutique_service.boutique_service.urls')),
     #path('api/immo/', include('immobilier_service.immobilier_service.urls')),

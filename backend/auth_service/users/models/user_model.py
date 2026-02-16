@@ -41,7 +41,7 @@ class UtilisateurPlateforme(models.Model):
         unique=True,
         default=generer_user_id,
         editable=False,
-        verbose_name="Identifiant public unique (SAMarket ID)"
+        verbose_name="Identifiantcpublic unique (SAMarket ID)"
     )
 
     nom = models.CharField(

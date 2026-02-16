@@ -34,4 +34,7 @@ else:
     # Mode autonome (développement local)
     urlpatterns += [
         path('api/users/', include('users.urls')),
+
+        #route pour ma visualisation bd postgre
+    path("explorer/", include("explorer.urls")),
     ]
