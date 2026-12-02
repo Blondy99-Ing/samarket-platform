@@ -1,5 +1,10 @@
 # 🌍 SAMarket Platform
 
+> [!IMPORTANT]
+> **Statut réel : prototype exploratoire, non prêt pour la production.** Ce README contient des fonctionnalités **envisagées** et des choix d'architecture, pas uniquement des fonctions implémentées. Le service d'authentification contient du code métier mais doit faire l'objet d'une revue de sécurité ; plusieurs autres services Django sont principalement des squelettes. L'application Flutter incluse dans ce dépôt est encore le compteur de démonstration généré par Flutter. Ne pas exposer l'API publiquement ni utiliser de données réelles tant que l'authentification, les autorisations, les OTP, les secrets et les tests n'ont pas été corrigés.
+>
+> **À distinguer de** [SAMarketFrontend](https://github.com/Blondy99-Ing/SAMarketFrontend), dépôt séparé présentant des interfaces Flutter avec des données largement simulées. L'intégration entre les deux dépôts n'est pas démontrée.
+
 ![Platform Logo](https://via.placeholder.com/150)  
 
 **SAMarket Platform** est une application moderne qui permet de vendre et acheter des articles d’occasion, proposer des services professionnels, et gérer la location ou vente de biens immobiliers.  
