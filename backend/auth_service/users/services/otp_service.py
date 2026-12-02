@@ -61,4 +61,4 @@ class OTPService:
         otp.utilise = True
         otp.date_utilisation = timezone.now()
         otp.save()
-        return True, "Code vérifié avec succès."
+        return True, "Code vérifié avec succès.", otp.canal
