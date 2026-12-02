@@ -1,4 +1,4 @@
-import random
+import secrets
 from datetime import timedelta, datetime
 from django.utils import timezone
 from ..models.otp_model import VerificationOTP
@@ -16,7 +16,7 @@ class OTPService:
 
     @staticmethod
     def generate_code(length=6):
-        return "".join([str(random.randint(0, 9)) for _ in range(length)])
+        return "".join(str(secrets.randbelow(10)) for _ in range(length))
 
     @classmethod
     def envoyer_otp(cls, user, canal="email"):
