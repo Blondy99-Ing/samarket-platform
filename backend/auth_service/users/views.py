@@ -2,6 +2,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.exceptions import ValidationError
+from rest_framework.permissions import AllowAny, IsAuthenticated
 
 from .serializers import UtilisateurCreateSerializer, UtilisateurListSerializer
 from .services.user_service import UserService
@@ -40,6 +41,7 @@ def error(message, code=status.HTTP_400_BAD_REQUEST):
 # ============================================================
 
 class UserCreateAPIView(APIView):
+    permission_classes = [AllowAny]
     """
     👤 API pour la création d'un utilisateur SAMarket.
     - URL : POST /api/auth/users/create/
@@ -85,6 +87,7 @@ class UserCreateAPIView(APIView):
 # ============================================================
 
 class UserListAPIView(APIView):
+    permission_classes = [IsAuthenticated]
     """
     📋 API pour la liste des utilisateurs.
     - URL : GET /api/auth/users/
@@ -101,6 +104,7 @@ class UserListAPIView(APIView):
 # ============================================================
 
 class UserLoginAPIView(APIView):
+    permission_classes = [AllowAny]
     """
     🔐 Authentifie un utilisateur via e-mail ou téléphone.
     - URL : POST /api/auth/login/
@@ -143,6 +147,7 @@ class UserLoginAPIView(APIView):
 # ============================================================
 
 class OTPVerificationAPIView(APIView):
+    permission_classes = [AllowAny]
     """
     📲 Vérifie le code OTP reçu par e-mail/SMS.
     - URL : POST /api/auth/verify-otp/
@@ -165,13 +170,16 @@ class OTPVerificationAPIView(APIView):
         except UtilisateurPlateforme.DoesNotExist:
             return error("Utilisateur introuvable.")
 
-        valid, message = OTPService.verifier_otp(user, code)
-        if not valid:
-            return error(message)
+        result = OTPService.verifier_otp(user, code)
+        if not result[0]:
+            return error(result[1])
 
-        # ✅ Validation du compte
-        user.email_verifie = True
-        user.phone_verifie = True
+        # An email OTP must not also verify the phone number (and vice versa).
+        canal = result[2]
+        if canal == "email":
+            user.email_verifie = True
+        elif canal == "sms":
+            user.phone_verifie = True
         user.save()
 
         ActivityService.enregistrer(user, "Vérification OTP réussie")
@@ -183,6 +191,7 @@ class OTPVerificationAPIView(APIView):
 # ============================================================
 
 class ResendOTPAPIView(APIView):
+    permission_classes = [AllowAny]
     """
     🔁 Permet de renvoyer un code OTP (ex: après expiration).
     - URL : POST /api/auth/resend-otp/
@@ -214,6 +223,7 @@ class ResendOTPAPIView(APIView):
 # ============================================================
 
 class UserLogoutAPIView(APIView):
+    permission_classes = [IsAuthenticated]
     """
     🚪 Déconnecte un utilisateur en révoquant sa session active.
     - URL : POST /api/auth/logout/
@@ -233,6 +243,9 @@ class UserLogoutAPIView(APIView):
             session = SessionUtilisateur.objects.get(id=session_id)
         except SessionUtilisateur.DoesNotExist:
             return error("Session introuvable.")
+
+        if str(session.user_id) != str(request.user.pk):
+            return error("Session non autorisée.", code=status.HTTP_403_FORBIDDEN)
 
         SessionService.revoquer_session(session)
         ActivityService.enregistrer(session.user, "Déconnexion", ip=session.adresse_ip)

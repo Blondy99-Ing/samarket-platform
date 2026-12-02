@@ -11,7 +11,7 @@ class LogService:
 
     @staticmethod
     def send_otp(destination: str, code: str, canal: str):
-        logger.info(f"[OTP] Code envoyé via {canal.upper()} à {destination} → {code}")
+        logger.info("[OTP] Simulation de livraison via %s (code volontairement masqué)", canal.upper())
 
     @staticmethod
     def send_verification_message(user, type_message: str):

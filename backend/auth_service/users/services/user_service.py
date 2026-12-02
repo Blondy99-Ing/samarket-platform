@@ -35,8 +35,8 @@ class UserService:
         if phone and UtilisateurPlateforme.objects.filter(phone=phone).exists():
             raise ValidationError(f"Le numéro de téléphone '{phone}' est déjà utilisé.")
 
-        if not password or len(password) < 6:
-            raise ValidationError("Le mot de passe doit contenir au moins 6 caractères.")
+        if not password or len(password) < 10:
+            raise ValidationError("Le mot de passe doit contenir au moins 10 caractères.")
 
         # -----------------------------
         # 2️⃣ Création de l'utilisateur
@@ -50,8 +50,8 @@ class UserService:
             pays=data.get("pays"),
             ville=data.get("ville"),
             photo_profil=data.get("photo_profil"),
-            role=data.get("role", "utilisateur"),
-            statut_premium=data.get("statut_premium", "gratuit"),
+            role="utilisateur",
+            statut_premium="gratuit",
         )
 
         utilisateur.save()
