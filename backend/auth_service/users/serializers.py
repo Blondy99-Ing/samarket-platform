@@ -24,8 +24,6 @@ class UtilisateurCreateSerializer(serializers.ModelSerializer):
             "photo_profil",
             "pays",
             "ville",
-            "role",
-            "statut_premium",
             "email_verifie",
             "phone_verifie",
             "statut_actif",
@@ -46,10 +44,10 @@ class UtilisateurCreateSerializer(serializers.ModelSerializer):
         extra_kwargs = {
             "password": {
                 "write_only": True,
-                "min_length": 6,
+                "min_length": 10,
                 "error_messages": {
                     "blank": "Le mot de passe est obligatoire.",
-                    "min_length": "Le mot de passe doit contenir au moins 6 caractères.",
+                    "min_length": "Le mot de passe doit contenir au moins 10 caractères.",
                 },
             },
             "email": {
